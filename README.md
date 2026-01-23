@@ -1,93 +1,105 @@
 # 10x Astro Starter
 
-A modern, opinionated starter template for building fast, accessible, and AI-friendly web applications.
+![Node](https://img.shields.io/badge/node-22.14.0-339933?logo=node.js&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-5-FF5D01?logo=astro&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=0B2C4A)
+![License](https://img.shields.io/badge/license-MIT-blue.svg)
 
-## Tech Stack
+## Table of Contents
 
-- [Astro](https://astro.build/) v5.5.5 - Modern web framework for building fast, content-focused websites
-- [React](https://react.dev/) v19.0.0 - UI library for building interactive components
-- [TypeScript](https://www.typescriptlang.org/) v5 - Type-safe JavaScript
-- [Tailwind CSS](https://tailwindcss.com/) v4.0.17 - Utility-first CSS framework
+- [Project name](#project-name)
+- [Project description](#project-description)
+- [Tech stack](#tech-stack)
+- [Getting started locally](#getting-started-locally)
+- [Available scripts](#available-scripts)
+- [Project scope](#project-scope)
+- [Project status](#project-status)
+- [License](#license)
 
-## Prerequisites
+## Project name
 
-- Node.js v22.14.0 (as specified in `.nvmrc`)
-- npm (comes with Node.js)
+10x Astro Starter
 
-## Getting Started
+## Project description
 
-1. Clone the repository:
+A modern, opinionated starter template for building fast, accessible, and AI-friendly web applications with Astro.
 
-```bash
-git clone https://github.com/przeprogramowani/10x-astro-starter.git
-cd 10x-astro-starter
-```
+The project is configured for SSR (Astro `output: "server"`) and runs locally on port `3000`.
 
-2. Install dependencies:
+## Tech stack
+
+- **Astro 5** (SSR) with **Node adapter** (`@astrojs/node`)
+- **React 19** (`@astrojs/react`)
+- **TypeScript 5**
+- **Tailwind CSS 4** (via `@tailwindcss/vite`)
+- **shadcn/ui building blocks** (Radix Slot + CVA + Tailwind utilities)
+- **Icons**: `lucide-react`
+- **Linting & formatting**: ESLint 9, Prettier (including `prettier-plugin-astro`)
+- **Git hooks**: Husky + lint-staged
+
+## Getting started locally
+
+### Prerequisites
+
+- Node.js `22.14.0` (as specified in `.nvmrc`)
+- npm (bundled with Node.js)
+
+### Setup
+
+1. Install dependencies
 
 ```bash
 npm install
 ```
 
-3. Run the development server:
+2. Configure environment variables
+
+Create a `.env` file based on `.env.example`:
+
+```bash
+cp .env.example .env
+```
+
+The example file contains:
+
+- `SUPABASE_URL`
+- `SUPABASE_KEY`
+- `OPENROUTER_API_KEY`
+
+Depending on which features you build on top of this starter, you may need to provide real values.
+
+3. Start the dev server
 
 ```bash
 npm run dev
 ```
 
-4. Build for production:
+The app will be available at `http://localhost:3000`.
 
-```bash
-npm run build
-```
+## Available scripts
 
-## Available Scripts
+- **`npm run dev`**: start Astro dev server
+- **`npm run build`**: build for production
+- **`npm run preview`**: preview the production build
+- **`npm run astro`**: run Astro CLI
+- **`npm run lint`**: run ESLint
+- **`npm run lint:fix`**: run ESLint with auto-fixes
+- **`npm run format`**: run Prettier on the whole project
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Run ESLint
-- `npm run lint:fix` - Fix ESLint issues
+## Project scope
 
-## Project Structure
+- **Starter for Astro + React apps** with SSR-ready configuration.
+- **UI foundation** prepared for shadcn/ui-style components (Radix + Tailwind utilities).
+- **Code quality tooling** (ESLint, Prettier, Husky, lint-staged).
+- **AI-assisted development guidelines**:
+  - `.github/copilot-instructions.md`
+  - `.windsurfrules`
+  - `.cursor/rules/`
 
-```md
-.
-├── src/
-│   ├── layouts/    # Astro layouts
-│   ├── pages/      # Astro pages
-│   │   └── api/    # API endpoints
-│   ├── components/ # UI components (Astro & React)
-│   └── assets/     # Static assets
-├── public/         # Public assets
-```
+## Project status
 
-## AI Development Support
-
-This project is configured with AI development tools to enhance the development experience, providing guidelines for:
-
-- Project structure
-- Coding practices
-- Frontend development
-- Styling with Tailwind
-- Accessibility best practices
-- Astro and React guidelines
-
-### Cursor IDE
-
-The project includes AI rules in `.cursor/rules/` directory that help Cursor IDE understand the project structure and provide better code suggestions.
-
-### GitHub Copilot
-
-AI instructions for GitHub Copilot are available in `.github/copilot-instructions.md`
-
-### Windsurf
-
-The `.windsurfrules` file contains AI configuration for Windsurf.
-
-## Contributing
-
-Please follow the AI guidelines and coding practices defined in the AI configuration files when contributing to this project.
+- **Version**: `0.0.1`
+- **Status**: early-stage starter template (base setup and tooling are in place; intended to be extended per product needs).
 
 ## License
 

@@ -1,0 +1,10 @@
+---
+import AuthenticatedLayout from "@/layouts/AuthenticatedLayout.astro";
+import { GenerateFlashcards } from "@/components/GenerateFlashcards";
+---
+
+<AuthenticatedLayout title="Generuj fiszki - 10xCards">
+  <div class="max-w-6xl mx-auto">
+    <GenerateFlashcards client:load />
+  </div>
+</AuthenticatedLayout>

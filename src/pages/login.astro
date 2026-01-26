@@ -1,0 +1,10 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { LoginForm } from "@/components/LoginForm";
+---
+
+<Layout title="Logowanie - 10xCards">
+  <div class="min-h-screen flex items-center justify-center px-4 py-12">
+    <LoginForm client:load />
+  </div>
+</Layout>

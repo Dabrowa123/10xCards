@@ -1,0 +1,10 @@
+---
+import AuthenticatedLayout from "@/layouts/AuthenticatedLayout.astro";
+import { UserProfile } from "@/components/UserProfile";
+---
+
+<AuthenticatedLayout title="Profil - 10xCards">
+  <div class="max-w-4xl mx-auto">
+    <UserProfile client:load />
+  </div>
+</AuthenticatedLayout>

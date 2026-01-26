@@ -1,0 +1,10 @@
+---
+import AuthenticatedLayout from "@/layouts/AuthenticatedLayout.astro";
+import { FlashcardsList } from "@/components/FlashcardsList";
+---
+
+<AuthenticatedLayout title="Moje fiszki - 10xCards">
+  <div class="max-w-7xl mx-auto">
+    <FlashcardsList client:load />
+  </div>
+</AuthenticatedLayout>

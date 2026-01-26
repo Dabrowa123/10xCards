@@ -1,23 +1,33 @@
 import { defineMiddleware } from "astro:middleware";
-import { createClient } from "@supabase/supabase-js";
-import type { Database } from "../db/database.types";
+import { createServerSupabaseClient } from "@/db/supabase.client";
 
-const supabaseUrl = import.meta.env.SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.SUPABASE_KEY;
+const PROTECTED_ROUTES = ["/generate", "/flashcards", "/session", "/profile"];
+const AUTH_ROUTES = ["/login", "/register"];
 
-export const onRequest = defineMiddleware((context, next) => {
-  const authHeader = context.request.headers.get("Authorization");
-  const token = authHeader?.replace("Bearer ", "");
+export const onRequest = defineMiddleware(async (context, next) => {
+  const supabase = createServerSupabaseClient(context.cookies);
+  context.locals.supabase = supabase;
 
-  context.locals.supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
-    global: {
-      headers: token
-        ? {
-            Authorization: `Bearer ${token}`,
-          }
-        : {},
-    },
-  });
+  const {
+    data: { session },
+  } = await supabase.auth.getSession();
+
+  context.locals.session = session;
+  context.locals.user = session?.user ?? null;
+
+  const pathname = context.url.pathname;
+
+  if (PROTECTED_ROUTES.some((route) => pathname.startsWith(route))) {
+    if (!session) {
+      return context.redirect("/login");
+    }
+  }
+
+  if (AUTH_ROUTES.some((route) => pathname.startsWith(route))) {
+    if (session) {
+      return context.redirect("/generate");
+    }
+  }
 
   return next();
 });

@@ -1,6 +1,8 @@
 ---
 import AuthenticatedLayout from "@/layouts/AuthenticatedLayout.astro";
 import { GenerateFlashcards } from "@/components/GenerateFlashcards";
+
+export const prerender = false;
 ---
 
 <AuthenticatedLayout title="Generuj fiszki - 10xCards">

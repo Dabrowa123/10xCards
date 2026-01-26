@@ -1,6 +1,8 @@
 ---
 import AuthenticatedLayout from "@/layouts/AuthenticatedLayout.astro";
 import { FlashcardsList } from "@/components/FlashcardsList";
+
+export const prerender = false;
 ---
 
 <AuthenticatedLayout title="Moje fiszki - 10xCards">

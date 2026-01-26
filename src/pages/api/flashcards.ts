@@ -14,19 +14,16 @@ const GetFlashcardsQuerySchema = z.object({
 });
 
 export const GET: APIRoute = async ({ request, locals }) => {
-  const supabase = locals.supabase;
+  const user = locals.user;
 
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
-
-  if (authError || !user) {
+  if (!user) {
     return new Response(JSON.stringify({ error: "Unauthorized" }), {
       status: 401,
       headers: { "Content-Type": "application/json" },
     });
   }
+
+  const supabase = locals.supabase;
 
   const url = new URL(request.url);
   const queryParams = Object.fromEntries(url.searchParams);
@@ -56,6 +53,75 @@ export const GET: APIRoute = async ({ request, locals }) => {
     });
   } catch {
     return new Response(JSON.stringify({ error: "Internal server error" }), {
+      status: 500,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+};
+
+const createFlashcardSchema = z.object({
+  flashcards: z.array(
+    z.object({
+      front: z.string().min(1).max(200),
+      back: z.string().min(1).max(500),
+      source: z.enum(["ai-full", "ai-edited", "manual"]),
+      generation_id: z.number().int().positive().nullable().optional(),
+    })
+  ),
+});
+
+export const POST: APIRoute = async ({ request, locals }) => {
+  const user = locals.user;
+
+  if (!user) {
+    return new Response(JSON.stringify({ error: "Unauthorized" }), {
+      status: 401,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
+  try {
+    const body = await request.json();
+    const validatedData = createFlashcardSchema.parse(body);
+
+    const supabase = locals.supabase;
+
+    const flashcardsToInsert = validatedData.flashcards.map((fc) => ({
+      front: fc.front,
+      back: fc.back,
+      source: fc.source,
+      generation_id: fc.generation_id || null,
+      user_id: user.id,
+    }));
+
+    const { data, error } = await supabase.from("flashcards").insert(flashcardsToInsert).select();
+
+    if (error) {
+      return new Response(JSON.stringify({ error: "Nie udało się utworzyć fiszek" }), {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    return new Response(
+      JSON.stringify({
+        message: "Fiszki utworzone pomyślnie",
+        data,
+      }),
+      {
+        status: 201,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      return new Response(JSON.stringify({ error: error.errors[0].message }), {
+        status: 400,
+        headers: { "Content-Type": "application/json" },
+      });
+    }
+
+    return new Response(JSON.stringify({ error: "Wystąpił błąd podczas tworzenia fiszek" }), {
       status: 500,
       headers: { "Content-Type": "application/json" },
     });

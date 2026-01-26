@@ -20,8 +20,8 @@ export function GenerateFlashcards() {
   const handleGenerate = async () => {
     setError("");
 
-    if (sourceText.length < 1000 || sourceText.length > 10000) {
-      setError("Tekst musi mieć od 1000 do 10000 znaków");
+    if (sourceText.length < 100 || sourceText.length > 10000) {
+      setError("Tekst musi mieć od 100 do 10000 znaków");
       return;
     }
 
@@ -164,7 +164,7 @@ export function GenerateFlashcards() {
   };
 
   const charCount = sourceText.length;
-  const isValidLength = charCount >= 1000 && charCount <= 10000;
+  const isValidLength = charCount >= 100 && charCount <= 10000;
 
   return (
     <div className="space-y-8">
@@ -172,7 +172,7 @@ export function GenerateFlashcards() {
         <CardHeader>
           <CardTitle>Generuj fiszki z AI</CardTitle>
           <CardDescription>
-            Wklej tekst (1000-10000 znaków), a AI wygeneruje dla Ciebie propozycje fiszek
+            Wklej tekst (100-10000 znaków), a AI wygeneruje dla Ciebie propozycje fiszek
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -193,7 +193,7 @@ export function GenerateFlashcards() {
               className="resize-none"
             />
             <p className={`text-sm ${isValidLength ? "text-muted-foreground" : "text-destructive"}`}>
-              {charCount} / 10000 znaków (minimum 1000)
+              {charCount} / 10000 znaków (minimum 100)
             </p>
           </div>
           <Button onClick={handleGenerate} disabled={isGenerating || !isValidLength} className="w-full">

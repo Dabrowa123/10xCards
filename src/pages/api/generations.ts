@@ -1,13 +1,15 @@
 import type { APIRoute } from "astro";
 import { z } from "zod";
+import { GenerationService } from "../../lib/services/generation.service";
 
 export const prerender = false;
 
 const createGenerationSchema = z.object({
   source_text: z
     .string()
-    .min(1000, "Tekst musi mieć co najmniej 1000 znaków")
+    .min(100, "Tekst musi mieć co najmniej 100 znaków")
     .max(10000, "Tekst może mieć maksymalnie 10000 znaków"),
+  model: z.string().optional(),
 });
 
 export const POST: APIRoute = async ({ request, locals }) => {
@@ -24,59 +26,23 @@ export const POST: APIRoute = async ({ request, locals }) => {
     const body = await request.json();
     const validatedData = createGenerationSchema.parse(body);
 
-    const supabase = locals.supabase;
+    const openRouterApiKey = import.meta.env.OPENROUTER_API_KEY;
 
-    const sourceTextHash = Buffer.from(validatedData.source_text).toString("base64").slice(0, 64);
-
-    const { data: generation, error: generationError } = await supabase
-      .from("generations")
-      .insert({
-        user_id: user.id,
-        model: "mock-model",
-        generated_count: 3,
-        source_text_hash: sourceTextHash,
-        source_text_length: validatedData.source_text.length,
-        generation_duration: 1000,
-      })
-      .select()
-      .single();
-
-    if (generationError || !generation) {
-      return new Response(JSON.stringify({ error: "Nie udało się utworzyć generacji" }), {
+    if (!openRouterApiKey) {
+      return new Response(JSON.stringify({ error: "OpenRouter API key not configured" }), {
         status: 500,
         headers: { "Content-Type": "application/json" },
       });
     }
 
-    const mockFlashcards = [
-      {
-        front: "Pytanie 1",
-        back: "Odpowiedź 1",
-        source: "ai-full" as const,
-      },
-      {
-        front: "Pytanie 2",
-        back: "Odpowiedź 2",
-        source: "ai-full" as const,
-      },
-      {
-        front: "Pytanie 3",
-        back: "Odpowiedź 3",
-        source: "ai-full" as const,
-      },
-    ];
+    const generationService = new GenerationService(locals.supabase, openRouterApiKey);
 
-    return new Response(
-      JSON.stringify({
-        generation_id: generation.id,
-        flashcards_proposals: mockFlashcards,
-        generated_count: mockFlashcards.length,
-      }),
-      {
-        status: 201,
-        headers: { "Content-Type": "application/json" },
-      }
-    );
+    const result = await generationService.generateFlashcards(user.id, validatedData.source_text, validatedData.model);
+
+    return new Response(JSON.stringify(result), {
+      status: 201,
+      headers: { "Content-Type": "application/json" },
+    });
   } catch (error) {
     if (error instanceof z.ZodError) {
       return new Response(JSON.stringify({ error: error.errors[0].message }), {
@@ -85,7 +51,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
       });
     }
 
-    return new Response(JSON.stringify({ error: "Wystąpił błąd podczas generowania fiszek" }), {
+    const errorMessage = error instanceof Error ? error.message : "Wystąpił błąd podczas generowania fiszek";
+
+    return new Response(JSON.stringify({ error: errorMessage }), {
       status: 500,
       headers: { "Content-Type": "application/json" },
     });

@@ -77,7 +77,7 @@ Opis: Jako zalogowany użytkownik chcę wkleić kawałek tekstu i za pomocą prz
 Kryteria akceptacji:
 
 - W widoku generowania fiszek znajduje się pole tekstowe, w którym użytkownik może wkleić swój tekst.
-- Pole tekstowe oczekuje od 1000 do 10 000 znaków.
+- Pole tekstowe oczekuje od 100 do 10 000 znaków.
 - Po kliknięciu przycisku generowania aplikacja komunikuje się z API modelu LLM i wyświetla listę wygenerowanych propozycji fiszek do akceptacji przez użytkownika.
 - W przypadku problemów z API lub braku odpowiedzi modelu użytkownik zobaczy stosowny komunikat o błędzie.
 

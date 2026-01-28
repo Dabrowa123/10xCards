@@ -108,7 +108,7 @@ export function RegisterForm() {
           </div>
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
-          <Button type="submit" className="w-full" disabled={isLoading}>
+          <Button type="submit" className="w-full mt-7" disabled={isLoading}>
             {isLoading ? "Rejestracja..." : "Zarejestruj się"}
           </Button>
           <p className="text-sm text-muted-foreground text-center">
